@@ -1,0 +1,156 @@
+{
+  "script_sha256": "d29d1753284a39aa3f86ade615899f5aae14737217410fc7264943c8f443a1ee",
+  "nodes": 1,
+  "reached": 25,
+  "total": 26,
+  "percent": 96.15,
+  "entries": [
+    {
+      "name": "print_str",
+      "offset": 0,
+      "hit": true
+    },
+    {
+      "name": "print_bytes",
+      "offset": 11,
+      "hit": true
+    },
+    {
+      "name": "print_list",
+      "offset": 22,
+      "hit": true
+    }
+  ],
+  "instructions": [
+    {
+      "offset": 0,
+      "opcode": "INITSLOT",
+      "hit": true
+    },
+    {
+      "offset": 3,
+      "opcode": "LDARG",
+      "hit": true
+    },
+    {
+      "offset": 5,
+      "opcode": "SYSCALL",
+      "hit": true
+    },
+    {
+      "offset": 10,
+      "opcode": "RET",
+      "hit": true
+    },
+    {
+      "offset": 11,
+      "opcode": "INITSLOT",
+      "hit": true
+    },
+    {
+      "offset": 14,
+      "opcode": "LDARG",
+      "hit": true
+    },
+    {
+      "offset": 16,
+      "opcode": "SYSCALL",
+      "hit": true
+    },
+    {
+      "offset": 21,
+      "opcode": "RET",
+      "hit": true
+    },
+    {
+      "offset": 22,
+      "opcode": "INITSLOT",
+      "hit": true
+    },
+    {
+      "offset": 25,
+      "opcode": "LDARG",
+      "hit": true
+    },
+    {
+      "offset": 27,
+      "opcode": "STLOC",
+      "hit": true
+    },
+    {
+      "offset": 29,
+      "opcode": "LDLOC",
+      "hit": true
+    },
+    {
+      "offset": 31,
+      "opcode": "SIZE",
+      "hit": true
+    },
+    {
+      "offset": 32,
+      "opcode": "PUSHINT8",
+      "hit": true
+    },
+    {
+      "offset": 34,
+      "opcode": "GT",
+      "hit": true
+    },
+    {
+      "offset": 35,
+      "opcode": "JMPIF_L",
+      "hit": true
+    },
+    {
+      "offset": 40,
+      "opcode": "JMP_L",
+      "hit": false
+    },
+    {
+      "offset": 45,
+      "opcode": "LDLOC",
+      "hit": true
+    },
+    {
+      "offset": 47,
+      "opcode": "PUSHINT8",
+      "hit": true
+    },
+    {
+      "offset": 49,
+      "opcode": "PACK",
+      "hit": true
+    },
+    {
+      "offset": 50,
+      "opcode": "PUSHINT8",
+      "hit": true
+    },
+    {
+      "offset": 52,
+      "opcode": "PUSHDATA1",
+      "hit": true
+    },
+    {
+      "offset": 67,
+      "opcode": "PUSHDATA1",
+      "hit": true
+    },
+    {
+      "offset": 89,
+      "opcode": "SYSCALL",
+      "hit": true
+    },
+    {
+      "offset": 94,
+      "opcode": "SYSCALL",
+      "hit": true
+    },
+    {
+      "offset": 99,
+      "opcode": "RET",
+      "hit": true
+    }
+  ]
+}

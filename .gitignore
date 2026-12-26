@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+/sdk/
+/neo-go-cover
+/results/
