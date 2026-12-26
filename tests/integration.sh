@@ -16,15 +16,15 @@ coverage() {
   python3 "$root/mamba_coverage.py" --node "$node" --nef "$target.nef" \
     --manifest "$target.manifest.json" --timeout 40 "$@"
 }
-one=test_runtime_log.RuntimeLogTest.test_print_str1
+one=runtime_cases.Logged.test_print_str1
 coverage --json "$out/one.json" "$one"
-if coverage --json "$out/all.json" --fail-under 100 test_runtime_log; then
+if coverage --json "$out/all.json" --fail-under 100 runtime_cases.Logged; then
   echo 'expected the original five tests to miss the threshold' >&2
   exit 1
 else
   test "$?" -eq 3
 fi
-coverage --json "$out/closed.json" --fail-under 100 test_runtime_log empty_list.EmptyList.test_empty
+coverage --json "$out/closed.json" --fail-under 100 runtime_cases.Logged runtime_cases.EmptyList.test_empty
 
 # A separate contract never invoked in these tests must register zero hits.
 target="$sdk/examples/shared/deploy-update-destroy/contract_v1"

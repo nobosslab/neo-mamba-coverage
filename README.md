@@ -5,8 +5,8 @@ Five passing tests exercise every public method of the SDK's runtime-log fixture
 | Tests | ABI entry offsets reached | VM instructions reached | Missing |
 | --- | ---: | ---: | --- |
 | `test_print_str1` | 1/3 | 4/26 · 15.38% | Two other entry points |
-| All five original tests | 3/3 | 25/26 · 96.15% | `JMP_L` at offset 40 |
-| Original five plus [empty list](tests/empty_list.py) | 3/3 | 26/26 · 100% | None |
+| All five SDK cases | 3/3 | 25/26 · 96.15% | `JMP_L` at offset 40 |
+| Five plus [empty list](tests/runtime_cases.py) | 3/3 | 26/26 · 100% | None |
 
 The missing jump is inside `print_list`. Passing `[]` takes the other path. The sixth test also checks the behavior that matters to a caller, an empty runtime log. [Original report](examples/original.json) · [with the extra test](examples/expanded.json)
 
@@ -30,7 +30,13 @@ bash tests/integration.sh "$SDK"
 
 The PyPI release and [the checkout](https://github.com/CityOfZion/neo-mamba/tree/e91f6666415c5a299ca3286af71d0bd15190cf19) both identify as 3.3.0. Only the checkout in this setup supplies `neo3.sctesting`. The wheel provides the dependency set. The test script selects the checkout via `PYTHONPATH`.
 
-The [integration script](tests/integration.sh) reproduces the table, checks that setting a 100% threshold rejects the original suite and measures a separate, uninvoked contract at **0/24**. That prevents activity from the node or an unrelated script from producing false positives in this example.
+The [integration script](tests/integration.sh) reproduces the table, checks that a 100% threshold rejects the five-case suite and measures a separate, uninvoked contract at **0/24**.
+
+### Why the demo waits for log delivery
+
+The [SDK reads stdout in a thread](https://github.com/CityOfZion/neo-mamba/blob/e91f6666415c5a299ca3286af71d0bd15190cf19/neo3/sctesting/node.py#L86-L110). An RPC can finish first. One clean run failed because `test_print_str2` saw zero logs. Across ten repeats with each node, the unmodified suite failed once on stock NeoGo and once on the instrumented build. Both failures included an immediate log count of zero.
+
+The [demo subclass](tests/runtime_cases.py) keeps all five original assertions and waits up to one second for each expected log. For the empty list it sends a known message through the already-covered `print_str` method and checks that this is the only message on the stream. Ten six-case runs passed on each node. A timeout still fails the test. This synchronization only affects the demo. The coverage runner never retries tests or changes their assertions.
 
 ## Run your own tests
 
